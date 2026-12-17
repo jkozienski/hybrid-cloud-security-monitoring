@@ -1,5 +1,13 @@
 # Hybrid Cloud Security Monitoring
 
+<p align="left">
+  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS">
+  <img src="https://img.shields.io/badge/Suricata-EF3B2D?style=for-the-badge" alt="Suricata">
+  <img src="https://img.shields.io/badge/Wazuh-005571?style=for-the-badge" alt="Wazuh">
+  <img src="https://img.shields.io/badge/WireGuard-88171A?style=for-the-badge&logo=wireguard&logoColor=white" alt="WireGuard">
+  <img src="https://img.shields.io/badge/Linux-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Linux">
+</p>
+
 **Network and host-based intrusion detection across AWS and an on-premises network**
 
 I designed and deployed an academic lab that combined **Suricata** network monitoring with **Wazuh** endpoint monitoring across AWS and VMware. I used two AWS Traffic Mirroring sessions to feed one passive sensor and tested six scenarios against two targets.
