@@ -45,33 +45,9 @@ I verified packet delivery by checking the original destination addresses and th
 
 I configured Suricata with Emerging Threats Open and custom signatures for selected test scenarios. A Wazuh agent on the sensor read JSON events from `/var/log/suricata/eve.json`. Three more agents monitored the two targets and the test client.
 
-<details>
-<summary>Security event flow · four agents reporting to one manager</summary>
+![Suricata and three endpoint agents send events to Wazuh Manager. Filebeat forwards alerts to the indexer for review in the dashboard.](assets/diagrams/security-event-flow.svg)
 
-```mermaid
-flowchart TD
-    subgraph SENSOR["Suricata Sensor"]
-        IDS["Suricata IDS"] -->|eve.json| A["Wazuh agent"]
-    end
-    subgraph HOSTS["Endpoint agents"]
-        V["Cloud Victim"]
-        C["Compromised Client"]
-        O["On-premises Victim"]
-    end
-    subgraph SERVER["Wazuh Server · all-in-one"]
-        M["Wazuh Manager"] -->|Alerts| F["Filebeat"]
-        F --> I["Wazuh Indexer"]
-        I -->|Query results| D["Wazuh Dashboard"]
-    end
-    A ==>|Network alerts| M
-    V ==>|Host events| M
-    C ==>|Host events| M
-    O ==>|Host events via VPN| M
-    classDef central fill:#e8e5ff,stroke:#6956b3,color:#271f54
-    class M,D central
-```
-
-</details>
+[Full-size PNG](assets/diagrams/security-event-flow.png)
 
 I manually compared alerts in the Wazuh dashboard using the reporting agent, destination IP and test window.
 
